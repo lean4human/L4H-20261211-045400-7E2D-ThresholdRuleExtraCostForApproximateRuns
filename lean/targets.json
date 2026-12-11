@@ -24,6 +24,30 @@
           "value": "此问考察对照调度的成本与精确分段加性界之和经过同一乘性放宽后，近似分段情形的上界能否省去最后的额外加性项。"
         }
       },
+      "review": {
+        "boundary_cases": "A singleton reference gives two calls and one run. Zero perturbation and both envelope endpoints are allowed. Equality in the threshold test resets and the last call is charged.",
+        "correspondence": {
+          "conclusion": "An existential witness has threshold cost strictly above the grouped shortened bound. Refuting the existential establishes that upper bound for all admissible inputs.",
+          "correspondence": "Equal lengths ensure the pairings cover each increment and each post-initial call. The costs include rent before clearing the carry, and the Lean inequality reverses the displayed order.",
+          "definitions": "The reference run count comes from adjacent changes. The two cost folds implement incoming rent and the ordinary threshold decision of Definitions Three through Five.",
+          "hypotheses": "The price is positive, perturbation is nonnegative, the finite horizon is common and at least two, and each actual increment lies in the closed interval given by its positive reference and its scaled value.",
+          "reviewer": "site-review-H3_aD9hSTaUDOCkv-e1CwZunBZNhWzNj-YDod4jmJIE",
+          "scope": "The fourth question fixes the ordinary threshold rule on one-sided approximate runs of arbitrary reference run count. The other questions of the section ask about distinct classes or guarantees.",
+          "source_statement": "The fourth question on page fifteen asks if the final allowance in Remark Eleven is necessary. Page two presents the corresponding bound using the optimum."
+        },
+        "dependencies": "The proposition defines the run count and costs locally using Mathlib. Its source interpretation uses Definitions Two through Five and Remark Eleven, with finite minimization justifying the comparator equivalence.",
+        "domains": "Costs, price, perturbation and increments are real. Finite lists encode the increments and a first Boolean followed by one Boolean per increment gives a full schedule.",
+        "evidence": {
+          "audit_sha256": "1cda24cd894883c19380a322f5294df22b4797fc27d795506ccc1d0d746701fc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1eae8991bfffea78ae7d1d3ae9180a7a8f4eda47590247f7ac8d54e75586e546"
+        },
+        "nonvacuity": "Price one, zero perturbation, a singleton reference and actual increment both equal to one, and a schedule without resets satisfy the hypotheses. The strict cost comparison remains the mathematical question.",
+        "preparer": "site-publication-53727f909d885df7365185994749e83af8893d60",
+        "reviewer": "site-review-H3_aD9hSTaUDOCkv-e1CwZunBZNhWzNj-YDod4jmJIE",
+        "source_sha256": "eca81cc8eaaaced20ad9b0bb7e0dcfd4e000a2933665af573dade8b9aa3997c0",
+        "target_digest": "46b3c16ed004bad8afccaa240f60efb4b166449af329ec6ef0c92d7ec456a06d"
+      },
       "source": {
         "authors": [
           "Vasco Schiavo"
@@ -34,7 +58,7 @@
         "revision": "53727f909d885df7365185994749e83af8893d60",
         "sha256": "eca81cc8eaaaced20ad9b0bb7e0dcfd4e000a2933665af573dade8b9aa3997c0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "46b3c16ed004bad8afccaa240f60efb4b166449af329ec6ef0c92d7ec456a06d"
     }
   }
