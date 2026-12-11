@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-045400-7E2D-ThresholdRuleExtraCostForApproximateRuns",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the final additive term $\\varepsilon K$ in the approximate-run bound necessary for the threshold rule? Do there exist parameters and a session satisfying the assumptions below, together with a comparator schedule $r$ for that session, such that\n\n$$\nC_{r^{\\mathrm{thr}}}(S) > (1+\\varepsilon)C_r(S) + (2P-1)K?\n$$\n\nRemark Eleven proves that adding $\\varepsilon K$ to the right-hand side gives an upper bound on $C_{r^{\\mathrm{thr}}}(S)$ for every comparator schedule. In the displayed question, allowing any comparator schedule is equivalent to using one of minimum cost, since $1+\\varepsilon>0$.",
+          "title": "Is the threshold rule’s extra term for approximate runs necessary?",
+          "value": "The question asks whether the additive allowance for exact runs still suffices after one-sided perturbations of the increments, given the multiplicative allowance on the comparator cost."
+        },
+        "zh": {
+          "statement": "普通阈值规则在近似分段情形的界中，最后的加性项 $\\varepsilon K$ 是否必要？是否存在满足下列假设的参数和会话，以及该会话上的一个对照调度 $r$，使得\n\n$$\nC_{r^{\\mathrm{thr}}}(S) > (1+\\varepsilon)C_r(S) + (2P-1)K?\n$$\n\n备注十一证明，右端加上 $\\varepsilon K$ 后，对每个对照调度都得到 $C_{r^{\\mathrm{thr}}}(S)$ 的上界。由于 $1+\\varepsilon>0$，上述问句中允许任取对照调度，等价于选用成本最小的调度。",
+          "title": "普通阈值规则在近似分段情形下的额外加性项是否必要？",
+          "value": "在对照调度的成本已有乘性余量时，此问考察对增量施加单侧扰动后，精确分段情形的加性余量是否仍然足够。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vasco Schiavo"
+        ],
+        "locator": "Section Five, subsection B, the fourth question in the final paragraph, on page fifteen. Remark Eleven on page nine, which states and proves the bound for approximate runs. Section Two, Definitions Two through Five on pages three and four.",
+        "path": "README.md",
+        "prior_credit": "Vasco Schiavo posed the question and proved the approximate-run bound containing the extra term in the first version of the cited preprint.",
+        "revision": "9603b598cb6eb3cdc84456550df435e4383c290d",
+        "sha256": "0bdaf8b478c1d6e95f122b5d8b55f921b95fe5591a26f361ce4e87b3d8ac5aa9"
+      },
+      "state": "preparing",
+      "target_digest": "4f258aa71b4c2620db16838aab96962e54eea4fcb0f186cc00e9180b838f537f"
+    }
+  }
 }
