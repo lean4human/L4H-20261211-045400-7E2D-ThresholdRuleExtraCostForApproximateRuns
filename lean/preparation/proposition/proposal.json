@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $K>0$ be the reset price, let $\\varepsilon\\ge 0$, and let $T$ be an integer with $T\\ge 2$.",
+      "id": "price-and-horizon",
+      "lean_fragment": "  ∃ (K ε : ℝ) (q increments : List ℝ) (firstReset : Bool) (resets : List Bool),\n    0 < K ∧ 0 ≤ ε ∧ q ≠ [] ∧\n    increments.length = q.length ∧ resets.length = increments.length ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The reference session $q=(q_t)_{t=1}^{T-1}$ has positive increments. A run is a maximal consecutive block of equal increments, and $P$ is the number of runs of $q$.",
+      "id": "reference-run-count",
+      "lean_fragment": "  let runCount : List ℝ → ℕ := fun q =>\n    match q with\n    | [] => 0\n    | x :: xs =>\n        ((x :: xs).zip xs).foldl\n          (fun (count : ℕ) (pair : ℝ × ℝ) =>\n            if pair.1 = pair.2 then count else count + 1)\n          1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The session $S=(a_t)_{t=1}^{T-1}$ has the same horizon $T$ and satisfies $q_t\\le a_t\\le (1+\\varepsilon)q_t$ for every $1\\le t<T$.",
+      "id": "pointwise-perturbation",
+      "lean_fragment": "  ∃ (K ε : ℝ) (q increments : List ℝ) (firstReset : Bool) (resets : List Bool),\n    0 < K ∧ 0 ≤ ε ∧ q ≠ [] ∧\n    increments.length = q.length ∧ resets.length = increments.length ∧\n    (∀ x ∈ q, 0 < x) ∧\n    (∀ entry ∈ q.zip increments,\n      entry.1 ≤ entry.2 ∧ entry.2 ≤ (1 + ε) * entry.1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A schedule $r=(r_t)_{t=1}^{T}$ has $r_t\\in\\{0,1\\}$, with $r_t=1$ indicating a reset on call $t$. Its incoming history and total cost are\n\n$$\nh_1=0,\\qquad h_{t+1}=(1-r_t)h_t+a_t\\quad (1\\le t<T),\\qquad\nC_r(S)=\\sum_{t=1}^{T}(r_tK+h_t).\n$$",
+      "id": "comparator-cost",
+      "lean_fragment": "  let scheduleCost := fun (K : ℝ) (increments : List ℝ) (firstReset : Bool)\n      (resets : List Bool) =>\n    let initialCost : ℝ := if firstReset then K else 0\n    let finalState := (increments.zip resets).foldl\n      (fun (state : ℝ × ℝ) (entry : ℝ × Bool) =>\n        let history := state.1 + entry.1\n        let cost := state.2 + history\n        if entry.2 then (0, cost + K) else (history, cost))\n      (0, initialCost)\n    finalState.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The threshold schedule $r^{\\mathrm{thr}}$ uses its own incoming history $h_t$ and starts with accumulator $A_1=0$. At each call $t$, if $A_t+h_t\\ge K$, it sets $r_t^{\\mathrm{thr}}=1$ and $A_{t+1}=0$. Otherwise it sets $r_t^{\\mathrm{thr}}=0$ and $A_{t+1}=A_t+h_t$.",
+      "id": "threshold-cost",
+      "lean_fragment": "  let thresholdCost := fun (K : ℝ) (increments : List ℝ) =>\n    let finalState := increments.foldl\n      (fun (state : ℝ × ℝ × ℝ) (increment : ℝ) =>\n        let history := state.1 + increment\n        let test := state.2.1 + history\n        let cost := state.2.2 + history\n        if K ≤ test then (0, 0, cost + K) else (history, test, cost))\n      (0, 0, 0)\n    finalState.2.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the final additive term $\\varepsilon K$ in the approximate-run bound necessary for the threshold rule? Do there exist parameters and a session satisfying the assumptions below, together with a comparator schedule $r$ for that session, such that\n\n$$\nC_{r^{\\mathrm{thr}}}(S) > (1+\\varepsilon)(C_r(S) + (2P-1)K)?\n$$",
+      "id": "strict-witness",
+      "lean_fragment": "  ∃ (K ε : ℝ) (q increments : List ℝ) (firstReset : Bool) (resets : List Bool),\n    0 < K ∧ 0 ≤ ε ∧ q ≠ [] ∧\n    increments.length = q.length ∧ resets.length = increments.length ∧\n    (∀ x ∈ q, 0 < x) ∧\n    (∀ entry ∈ q.zip increments,\n      entry.1 ≤ entry.2 ∧ entry.2 ≤ (1 + ε) * entry.1) ∧\n    (1 + ε) * (scheduleCost K increments firstReset resets +\n      (2 * (runCount q : ℝ) - 1) * K) < thresholdCost K increments",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Remark Eleven proves that adding $\\varepsilon K$ to the right-hand side gives an upper bound on $C_{r^{\\mathrm{thr}}}(S)$ for every comparator schedule. In the displayed question, allowing any comparator schedule is equivalent to using one of minimum cost, since $1+\\varepsilon>0$.",
+      "id": "comparator-equivalence",
+      "lean_fragment": "  ∃ (K ε : ℝ) (q increments : List ℝ) (firstReset : Bool) (resets : List Bool),\n    0 < K ∧ 0 ≤ ε ∧ q ≠ [] ∧\n    increments.length = q.length ∧ resets.length = increments.length ∧\n    (∀ x ∈ q, 0 < x) ∧\n    (∀ entry ∈ q.zip increments,\n      entry.1 ≤ entry.2 ∧ entry.2 ≤ (1 + ε) * entry.1) ∧\n    (1 + ε) * (scheduleCost K increments firstReset resets +\n      (2 * (runCount q : ℝ) - 1) * K) < thresholdCost K increments",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-53727f909d885df7365185994749e83af8893d60",
+  "reading": {
+    "en": {
+      "contribution": "The proposition asks for an admissible session and comparator schedule that strictly violate the shortened bound. The finite schedule set and positive multiplier make this equivalent to using a minimum-cost comparator.",
+      "credit": "Vasco Schiavo posed the fourth question in subsection B of Section Five on page fifteen of the first version of his preprint. He proved the bound with the final allowance in Remark Eleven on page nine and defined the model in Section Two.",
+      "motivation": "Schiavo bounds the threshold cost when the increments are one-sided multiplicative perturbations of a positive reference. The fourth question asks whether the final allowance, equal to the perturbation times the reset price, can be removed after scaling the sum of the comparator cost and the exact-run allowance.",
+      "statement": "Is the final additive term $\\varepsilon K$ in the approximate-run bound necessary for the threshold rule? Do there exist parameters and a session satisfying the assumptions below, together with a comparator schedule $r$ for that session, such that\n\n$$\nC_{r^{\\mathrm{thr}}}(S) > (1+\\varepsilon)(C_r(S) + (2P-1)K)?\n$$\n\nRemark Eleven proves that adding $\\varepsilon K$ to the right-hand side gives an upper bound on $C_{r^{\\mathrm{thr}}}(S)$ for every comparator schedule. In the displayed question, allowing any comparator schedule is equivalent to using one of minimum cost, since $1+\\varepsilon>0$.",
+      "title": "Is the threshold rule’s extra term for approximate runs necessary?"
+    },
+    "zh": {
+      "contribution": "形式化命题询问是否存在满足假设的会话及其对照调度，使阈值规则成本严格超过删去最后一项后的上界。调度集合有限且乘性因子为正，因此可等价地选用成本最小的对照调度。",
+      "credit": "Vasco Schiavo 在预印本第一版第十五页第五节 B 小节提出第四问，在第九页备注十一证明含最后一项的近似分段上界，并在第二节给出模型定义。",
+      "motivation": "论文研究正增量基准会话受到单侧乘性扰动时，普通阈值规则的成本上界。第四问考察对照成本与精确分段加性界之和乘上扰动因子后，是否还需要最后一项，也就是扰动参数乘以重置价格。",
+      "statement": "普通阈值规则在近似分段情形的界中，最后的加性项 $\\varepsilon K$ 是否必要？是否存在满足下列假设的参数和会话，以及该会话上的一个对照调度 $r$，使得\n\n$$\nC_{r^{\\mathrm{thr}}}(S) > (1+\\varepsilon)(C_r(S) + (2P-1)K)?\n$$\n\n备注十一证明，右端加上 $\\varepsilon K$ 后，对每个对照调度都得到 $C_{r^{\\mathrm{thr}}}(S)$ 的上界。由于 $1+\\varepsilon>0$，上述问句中允许任取对照调度，等价于选用成本最小的调度。",
+      "title": "普通阈值规则在近似分段情形下的额外加性项是否必要？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-045400-7E2D-ThresholdRuleExtraCostForApproximateRuns",
+  "review_scope": {
+    "boundary_cases": "A singleton reference gives two calls and one run. Zero perturbation and both envelope endpoints are allowed. Equality in the threshold test resets and the last call is charged.",
+    "correspondence": {
+      "conclusion": "An existential witness has threshold cost strictly above the grouped shortened bound. Refuting the existential establishes that upper bound for all admissible inputs.",
+      "correspondence": "Equal lengths ensure the pairings cover each increment and each post-initial call. The costs include rent before clearing the carry, and the Lean inequality reverses the displayed order.",
+      "definitions": "The reference run count comes from adjacent changes. The two cost folds implement incoming rent and the ordinary threshold decision of Definitions Three through Five.",
+      "hypotheses": "The price is positive, perturbation is nonnegative, the finite horizon is common and at least two, and each actual increment lies in the closed interval given by its positive reference and its scaled value.",
+      "reviewer": "site-review-H3_aD9hSTaUDOCkv-e1CwZunBZNhWzNj-YDod4jmJIE",
+      "scope": "The fourth question fixes the ordinary threshold rule on one-sided approximate runs of arbitrary reference run count. The other questions of the section ask about distinct classes or guarantees.",
+      "source_statement": "The fourth question on page fifteen asks if the final allowance in Remark Eleven is necessary. Page two presents the corresponding bound using the optimum."
+    },
+    "dependencies": "The proposition defines the run count and costs locally using Mathlib. Its source interpretation uses Definitions Two through Five and Remark Eleven, with finite minimization justifying the comparator equivalence.",
+    "domains": "Costs, price, perturbation and increments are real. Finite lists encode the increments and a first Boolean followed by one Boolean per increment gives a full schedule.",
+    "nonvacuity": "Price one, zero perturbation, a singleton reference and actual increment both equal to one, and a schedule without resets satisfy the hypotheses. The strict cost comparison remains the mathematical question.",
+    "preparer": "site-publication-53727f909d885df7365185994749e83af8893d60",
+    "reviewer": "site-review-H3_aD9hSTaUDOCkv-e1CwZunBZNhWzNj-YDod4jmJIE",
+    "source_sha256": "eca81cc8eaaaced20ad9b0bb7e0dcfd4e000a2933665af573dade8b9aa3997c0",
+    "target_digest": "46b3c16ed004bad8afccaa240f60efb4b166449af329ec6ef0c92d7ec456a06d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vasco Schiavo"
+    ],
+    "locator": "Section Five, subsection B, the fourth question in the final paragraph, on page fifteen. Remark Eleven on page nine, which states and proves the bound for approximate runs. Section Two, Definitions Two through Five on pages three and four.",
+    "path": "README.md",
+    "prior_credit": "Vasco Schiavo posed the question and proved the approximate-run bound containing the extra term in the first version of the cited preprint.",
+    "revision": "53727f909d885df7365185994749e83af8893d60",
+    "sha256": "eca81cc8eaaaced20ad9b0bb7e0dcfd4e000a2933665af573dade8b9aa3997c0"
+  },
+  "source_digest": "eca81cc8eaaaced20ad9b0bb7e0dcfd4e000a2933665af573dade8b9aa3997c0",
+  "sources": {
+    "README.md": {
+      "sha256": "eca81cc8eaaaced20ad9b0bb7e0dcfd4e000a2933665af573dade8b9aa3997c0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let runCount : List ℝ → ℕ := fun q =>\n    match q with\n    | [] => 0\n    | x :: xs =>\n        ((x :: xs).zip xs).foldl\n          (fun (count : ℕ) (pair : ℝ × ℝ) =>\n            if pair.1 = pair.2 then count else count + 1)\n          1\n  let thresholdCost := fun (K : ℝ) (increments : List ℝ) =>\n    let finalState := increments.foldl\n      (fun (state : ℝ × ℝ × ℝ) (increment : ℝ) =>\n        let history := state.1 + increment\n        let test := state.2.1 + history\n        let cost := state.2.2 + history\n        if K ≤ test then (0, 0, cost + K) else (history, test, cost))\n      (0, 0, 0)\n    finalState.2.2\n  let scheduleCost := fun (K : ℝ) (increments : List ℝ) (firstReset : Bool)\n      (resets : List Bool) =>\n    let initialCost : ℝ := if firstReset then K else 0\n    let finalState := (increments.zip resets).foldl\n      (fun (state : ℝ × ℝ) (entry : ℝ × Bool) =>\n        let history := state.1 + entry.1\n        let cost := state.2 + history\n        if entry.2 then (0, cost + K) else (history, cost))\n      (0, initialCost)\n    finalState.2\n  ∃ (K ε : ℝ) (q increments : List ℝ) (firstReset : Bool) (resets : List Bool),\n    0 < K ∧ 0 ≤ ε ∧ q ≠ [] ∧\n    increments.length = q.length ∧ resets.length = increments.length ∧\n    (∀ x ∈ q, 0 < x) ∧\n    (∀ entry ∈ q.zip increments,\n      entry.1 ≤ entry.2 ∧ entry.2 ≤ (1 + ε) * entry.1) ∧\n    (1 + ε) * (scheduleCost K increments firstReset resets +\n      (2 * (runCount q : ℝ) - 1) * K) < thresholdCost K increments\n",
+    "state": "preparing",
+    "target_digest": "46b3c16ed004bad8afccaa240f60efb4b166449af329ec6ef0c92d7ec456a06d"
+  },
+  "target_id": "proposition"
+}

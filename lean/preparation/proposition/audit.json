@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A singleton reference gives two calls, and the perturbation may equal zero.",
+      "clause": "price-and-horizon",
+      "conclusion": "Both costs in the final comparison use the same chosen price and the same horizon.",
+      "definitions": "The horizon is one plus the reference list length and the price is fixed over the calls.",
+      "dependencies": "Definition Two fixes the call convention, Definition Three fixes the price domain, and Remark Eleven gives the perturbation range.",
+      "hypotheses": "Lean imposes positive price, nonnegative perturbation and a nonempty reference list.",
+      "nonvacuity": "Price one, perturbation zero and a singleton reference increment of one satisfy these domain conditions.",
+      "quantifiers": "The existential witnesses range over real prices and perturbations and every finite horizon of at least two calls.",
+      "scope_and_credit": "These domains are those of the approximate-run question posed by Vasco Schiavo on page fifteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive singleton or a constant list contributes one run, and every adjacent change counts in either direction.",
+      "clause": "reference-run-count",
+      "conclusion": "The natural count measures maximal consecutive equal blocks and enters the cost bound after coercion to a real.",
+      "definitions": "The zip with the tail lists adjacent pairs, and the fold starts at one and adds one at each unequal pair.",
+      "dependencies": "Definition Two gives the adjacent-change description and Remark Eleven applies it to the reference session.",
+      "hypotheses": "The enclosing hypotheses give a nonempty reference consisting entirely of positive increments.",
+      "nonvacuity": "A list with any chosen positive number of pairwise distinct consecutive entries gives that number of runs.",
+      "quantifiers": "The reference may have any finite positive length and any run count that fits that length.",
+      "scope_and_credit": "The count follows Schiavo’s definition and uses the reference increments of the fourth question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero perturbation both endpoints coincide and force the two sequences to agree.",
+      "clause": "pointwise-perturbation",
+      "conclusion": "The actual increment is positive and lies between the corresponding reference entry and its scaled value.",
+      "definitions": "Each zipped pair places the reference increment first and its corresponding actual increment second.",
+      "dependencies": "The length equality ensures the zip covers all indices and the two inequalities are the envelope of Remark Eleven.",
+      "hypotheses": "The lists have equal length, each reference entry is positive, and both inequalities are inclusive.",
+      "nonvacuity": "Taking the actual list equal to any positive reference list satisfies the envelope for any nonnegative perturbation.",
+      "quantifiers": "Every increment index in the common horizon is checked after choosing the two sessions.",
+      "scope_and_credit": "The input class is Schiavo’s one-sided perturbation of a session with positive increments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first call has zero rent and may pay a reset price. The final call is charged, with no later cost.",
+      "clause": "comparator-cost",
+      "conclusion": "The returned cost includes rent on reset calls as well as rent on calls where the history is retained.",
+      "definitions": "The fold forms the incoming history, charges it as rent, and on reset adds the price and clears carried history.",
+      "dependencies": "Definition Three supplies the recurrence and cost, with the increment indexing of Definition Two.",
+      "hypotheses": "The reset-list and increment-list lengths agree, so the zip covers every call after the first.",
+      "nonvacuity": "Every admissible session allows the all-false schedule as well as any supported choice of reset calls.",
+      "quantifiers": "The existential comparator ranges over all schedules via one Boolean for the first call and one per later call.",
+      "scope_and_credit": "The target uses the cost of Definition Three, as used by Schiavo in the original question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality triggers a reset. The fold charges the terminal call exactly once even when it resets.",
+      "clause": "threshold-cost",
+      "conclusion": "Reaching the price clears both state components and adds the price after charging incoming rent. Continuation retains history and updates the accumulator.",
+      "definitions": "The three state components store carried history, accumulated rent on non-reset calls, and total cost.",
+      "dependencies": "Definitions Three and Five determine cost and branching, and Definition Four explains the prefix-based rule.",
+      "hypotheses": "The positive price puts the initial test of zero below the threshold, yielding the initial zero cost.",
+      "nonvacuity": "Incoming rent below the price on call two exercises continuation, and rent equal to the price exercises reset.",
+      "quantifiers": "The rule is fixed and produces a unique decision at each call from the observed increment prefix.",
+      "scope_and_credit": "This is Schiavo’s ordinary threshold rule as specified for the approximate-run bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with the shortened bound gives no witness. At zero perturbation the exact-run upper bound applies.",
+      "clause": "strict-witness",
+      "conclusion": "Lean places the shortened upper bound on the left of a strict less-than comparison to threshold cost, matching the displayed greater-than with sides reversed.",
+      "definitions": "The multiplier scales the sum of the comparator cost and the allowance determined by the reference run count.",
+      "dependencies": "Remark Eleven groups the cost and run allowance inside the multiplier, with the final allowance as a separate summand.",
+      "hypotheses": "A witness satisfies the positive price and increment premises, the horizon and schedule constraints, and the pointwise envelope.",
+      "nonvacuity": "Both price and reference run count are positive, so scaling the run allowance changes the comparison for positive perturbation.",
+      "quantifiers": "The price, perturbation, both sessions and a full comparator schedule are existential witnesses.",
+      "scope_and_credit": "The fourth question is Schiavo’s on page fifteen. The registered team theorem answers his third question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Tied optima give the same right-hand side, and the multiplier is one at zero perturbation.",
+      "clause": "comparator-equivalence",
+      "conclusion": "Any witness remains strict against a minimum-cost schedule, and the minimum-cost schedule is itself allowed.",
+      "definitions": "The binary schedule set is finite and its minimum-cost schedule yields the smallest right-hand side.",
+      "dependencies": "Definition Three states existence of an optimum. Pages two and nine give the bound for the optimum and for every comparator respectively.",
+      "hypotheses": "The multiplier is strictly positive by nonnegative perturbation, and the run allowance is independent of the comparator.",
+      "nonvacuity": "The schedule set contains the all-false schedule for every admissible horizon, so the minimum exists.",
+      "quantifiers": "The bound concerns every comparator, so strict failure requires one comparator witness for some admissible session.",
+      "scope_and_credit": "The reformulation preserves the answer direction of Schiavo’s fourth question and the scope of his earlier bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1eae8991bfffea78ae7d1d3ae9180a7a8f4eda47590247f7ac8d54e75586e546",
+  "repository": "lean4human/L4H-20261211-045400-7E2D-ThresholdRuleExtraCostForApproximateRuns",
+  "reviewer_operation": "site-review-H3_aD9hSTaUDOCkv-e1CwZunBZNhWzNj-YDod4jmJIE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Vasco Schiavo explicitly asks the fourth question at the end of page fifteen. The displays on pages two and nine place the comparator cost and the exact-run allowance together under the multiplier, followed by the separate final allowance. The frozen comparison removes that allowance and tests strict failure. Definitions Two through Five and Remark Eleven account for all admissibility conditions, costs and rule decisions. The finite comparator set and positive multiplier justify using any comparator to witness failure against the optimum.",
+  "source_digest": "eca81cc8eaaaced20ad9b0bb7e0dcfd4e000a2933665af573dade8b9aa3997c0",
+  "target_id": "proposition"
+}
