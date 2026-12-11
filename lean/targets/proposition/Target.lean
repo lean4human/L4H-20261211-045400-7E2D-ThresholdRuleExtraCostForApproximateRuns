@@ -34,5 +34,5 @@ def wishpool_target_prop : Prop :=
     (∀ x ∈ q, 0 < x) ∧
     (∀ entry ∈ q.zip increments,
       entry.1 ≤ entry.2 ∧ entry.2 ≤ (1 + ε) * entry.1) ∧
-    (1 + ε) * scheduleCost K increments firstReset resets +
-      (2 * (runCount q : ℝ) - 1) * K < thresholdCost K increments
+    (1 + ε) * (scheduleCost K increments firstReset resets +
+      (2 * (runCount q : ℝ) - 1) * K) < thresholdCost K increments
